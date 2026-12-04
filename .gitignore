@@ -1,0 +1,9 @@
+# Your private profile: name, resume wins and STAR stories
+js/data/profile.local.js
+
+# Local design tooling output
+.hallmark/
+.taste-skill/
+shots/
+
+.DS_Store

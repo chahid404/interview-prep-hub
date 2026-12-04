@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A free study app for senior Java interviews: data structures, algorithms, Spring Boot, system design, SQL, Kafka and banking, with flashcards and quizzes." />
+  <title>Interview Prep Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" id="hljsDark" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" id="hljsLight" disabled />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f8f6f0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Interview Prep Hub" />
+  <meta property="og:description" content="A free study app for senior Java interviews: data structures, algorithms, Spring Boot, system design, SQL, Kafka and banking, with flashcards and quizzes." />
+  <meta property="og:url" content="https://chahid404.github.io/interview-prep-hub/" />
+  <meta property="og:image" content="https://chahid404.github.io/interview-prep-hub/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <!-- ===================== MOBILE TOP BAR ===================== -->
+  <header class="mobilebar">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#dashboard" class="mobilebar__brand" data-nav="dashboard">
+      <span class="brand__mark" aria-hidden="true">IP</span>
+      <strong>Interview Prep Hub</strong>
+    </a>
+    <button class="theme-toggle" id="themeToggleMobile" title="Toggle theme" aria-label="Toggle dark/light theme">
+      <span class="theme-toggle__icon">Dark</span>
+    </button>
+  </header>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <a href="#dashboard" class="brand" data-nav="dashboard">
+      <span class="brand__mark" aria-hidden="true">IP</span>
+      <span class="brand__text">
+        <strong>Interview Prep Hub</strong>
+        <small id="ownerLabel">Java interview prep</small>
+      </span>
+    </a>
+
+    <nav class="sidenav" aria-label="Primary">
+      <a href="#dashboard" class="sidenav__link is-active" data-nav="dashboard"><span>Dashboard</span></a>
+
+      <p class="sidenav__heading">Technical tracks</p>
+      <a href="#ds" class="sidenav__link" data-nav="ds"><span>Data Structures</span></a>
+      <a href="#algo" class="sidenav__link" data-nav="algo"><span>Algorithms</span></a>
+      <a href="#java" class="sidenav__link" data-nav="java"><span>Spring &amp; Java</span></a>
+      <a href="#concurrency" class="sidenav__link" data-nav="concurrency"><span>Concurrency</span></a>
+      <a href="#patterns" class="sidenav__link" data-nav="patterns"><span>Design Patterns</span></a>
+      <a href="#problems" class="sidenav__link" data-nav="problems"><span>Coding Problems</span></a>
+      <a href="#sql" class="sidenav__link" data-nav="sql"><span>SQL &amp; Database</span></a>
+      <a href="#sysdesign" class="sidenav__link" data-nav="sysdesign"><span>System Design</span></a>
+      <a href="#messaging" class="sidenav__link" data-nav="messaging"><span>Message Brokers</span></a>
+      <a href="#microservices" class="sidenav__link" data-nav="microservices"><span>Microservices</span></a>
+
+      <p class="sidenav__heading">Domain and soft skills</p>
+      <a href="#banking" class="sidenav__link" data-nav="banking"><span>Banking &amp; Finance</span></a>
+      <a href="#behavioral" class="sidenav__link" data-nav="behavioral"><span>Behavioral</span></a>
+
+      <p class="sidenav__heading">Practice</p>
+      <a href="#flashcards" class="sidenav__link" data-nav="flashcards"><span>Flashcards</span></a>
+      <a href="#quiz" class="sidenav__link" data-nav="quiz"><span>Quiz</span></a>
+      <a href="#cheatsheet" class="sidenav__link" data-nav="cheatsheet"><span>Cheat Sheets</span></a>
+    </nav>
+
+    <div class="sidebar__foot">
+      <button class="theme-toggle theme-toggle--wide" id="themeToggle" title="Toggle theme">
+        <span class="theme-toggle__icon">Dark theme</span>
+      </button>
+      <p class="sidebar__progress" id="sidebarProgress">0% mastered</p>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="view" class="main">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="view is-active dash" data-view="dashboard">
+      <header class="dash-head">
+        <div>
+          <h1>Interview prep</h1>
+          <p class="lead">Data structures and algorithms, Spring Boot and Java, and business banking. Progress saves in this browser.</p>
+          <div class="dash-head__actions">
+            <a href="#ds" class="btn btn--primary" data-nav="ds">Start with data structures</a>
+            <a href="#sysdesign" class="btn btn--ghost" data-nav="sysdesign">Open system design</a>
+          </div>
+        </div>
+        <div class="readiness">
+          <div class="progress-ring" id="progressRing">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-ring__track" cx="60" cy="60" r="52"></circle>
+              <circle class="progress-ring__bar" cx="60" cy="60" r="52" id="progressBar"></circle>
+            </svg>
+            <div class="progress-ring__label">
+              <strong id="progressPct">0%</strong>
+              <small>mastered</small>
+            </div>
+          </div>
+          <div class="readiness__text">
+            <h2>Overall readiness</h2>
+            <p>Concepts marked as learned and problems solved, across every track.</p>
+            <button type="button" class="btn btn--ghost" id="resetProgress">Reset progress</button>
+          </div>
+        </div>
+      </header>
+
+      <dl class="stats">
+        <div class="stat"><dt>Concepts</dt><dd id="statConcepts">0</dd></div>
+        <div class="stat"><dt>Problems</dt><dd id="statProblems">0</dd></div>
+        <div class="stat"><dt>Flashcards</dt><dd id="statFlash">0</dd></div>
+        <div class="stat"><dt>Quiz questions</dt><dd id="statQuiz">0</dd></div>
+        <div class="stat"><dt>Code samples</dt><dd id="statCode">0</dd></div>
+      </dl>
+
+      <section class="dash-block" aria-labelledby="tracksTitle">
+        <h2 id="tracksTitle">Twelve tracks</h2>
+        <table class="register">
+          <thead>
+            <tr><th scope="col">Track</th><th scope="col" class="register__covers">Covers</th><th scope="col">Progress</th></tr>
+          </thead>
+          <tbody>
+              <tr class="track track--ds">
+                <th scope="row"><a href="#ds" data-nav="ds">Data structures</a></th>
+                <td class="register__covers">Arrays, strings, linked lists, stacks, hashing, trees, heaps, graphs, tries and union-find.</td>
+                <td class="register__progress"><span class="register__count" id="trackDsMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--algo">
+                <th scope="row"><a href="#algo" data-nav="algo">Algorithms</a></th>
+                <td class="register__covers">Big-O, searching, sorting, dynamic programming, greedy, backtracking, divide and conquer, graphs.</td>
+                <td class="register__progress"><span class="register__count" id="trackAlgoMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--java">
+                <th scope="row"><a href="#java" data-nav="java">Spring Boot and Java</a></th>
+                <td class="register__covers">Core Java, concurrency, Spring Boot internals, JPA, security, testing and production patterns.</td>
+                <td class="register__progress"><span class="register__count" id="trackJavaMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--banking">
+                <th scope="row"><a href="#banking" data-nav="banking">Banking and finance</a></th>
+                <td class="register__covers">Payments, accounts, ledgers, risk, AML/KYC, SWIFT, SEPA, cards and core banking systems.</td>
+                <td class="register__progress"><span class="register__count" id="trackBankingMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--problems">
+                <th scope="row"><a href="#problems" data-nav="problems">Coding problems</a></th>
+                <td class="register__covers">20 most-asked live-coding problems with Java solutions, complexity and edge cases.</td>
+                <td class="register__progress"><span class="register__count" id="trackProblemsMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--sysdesign">
+                <th scope="row"><a href="#sysdesign" data-nav="sysdesign">System design</a></th>
+                <td class="register__covers">CAP, scaling, databases, caching, microservices and classic “design X” problems.</td>
+                <td class="register__progress"><span class="register__count" id="trackSysdesignMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--messaging">
+                <th scope="row"><a href="#messaging" data-nav="messaging">Message brokers</a></th>
+                <td class="register__covers">Kafka internals, RabbitMQ, delivery semantics, the Outbox pattern and sagas.</td>
+                <td class="register__progress"><span class="register__count" id="trackMessagingMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--microservices">
+                <th scope="row"><a href="#microservices" data-nav="microservices">Microservices</a></th>
+                <td class="register__covers">API gateways, service discovery, CQRS, resilience, sagas and the honest trade-offs.</td>
+                <td class="register__progress"><span class="register__count" id="trackMicroservicesMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--patterns">
+                <th scope="row"><a href="#patterns" data-nav="patterns">Design patterns</a></th>
+                <td class="register__covers">The GoF patterns and SOLID principles with real-world Java implementations.</td>
+                <td class="register__progress"><span class="register__count" id="trackPatternsMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--sql">
+                <th scope="row"><a href="#sql" data-nav="sql">SQL and databases</a></th>
+                <td class="register__covers">Joins, window functions, indexing, ACID and classic interview problems with SQL solutions.</td>
+                <td class="register__progress"><span class="register__count" id="trackSqlMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--concurrency">
+                <th scope="row"><a href="#concurrency" data-nav="concurrency">Java concurrency</a></th>
+                <td class="register__covers">Threads, locks, memory model, executors, CompletableFuture, virtual threads and classic problems.</td>
+                <td class="register__progress"><span class="register__count" id="trackConcurrencyMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+              <tr class="track track--behavioral">
+                <th scope="row"><a href="#behavioral" data-nav="behavioral">Behavioral</a></th>
+                <td class="register__covers">The STAR method, your own stories, and the tricky questions.</td>
+                <td class="register__progress"><span class="register__count" id="trackBehavioralMeta"></span><span class="register__bar" aria-hidden="true"></span></td>
+              </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="dash-block" aria-labelledby="practiceTitle">
+        <h2 id="practiceTitle">Practice</h2>
+        <div class="practice">
+          <button type="button" class="tool" data-nav="flashcards"><span class="tool__name">Flashcards</span><span class="tool__desc">Spaced repetition across all tracks.</span></button>
+          <button type="button" class="tool" data-nav="quiz"><span class="tool__name">Adaptive quiz</span><span class="tool__desc">Timed multiple choice with instant feedback.</span></button>
+          <button type="button" class="tool" id="searchTool"><span class="tool__name">Search everything</span><span class="tool__desc">Any concept, term or snippet. Press <kbd>/</kbd>.</span></button>
+          <button type="button" class="tool" id="cheatsheetTool"><span class="tool__name">Cheat sheets</span><span class="tool__desc">Printable Big-O and Spring annotations.</span></button>
+        </div>
+      </section>
+
+      <section class="dash-block" aria-labelledby="winsTitle" id="winsBlock" hidden>
+        <h2 id="winsTitle">Talking points from your resume</h2>
+        <dl class="wins" id="wins"></dl>
+      </section>
+    </section>
+
+    <!-- ============ DATA STRUCTURES VIEW ============ -->
+    <section id="ds" class="view" data-view="ds" data-track="ds">
+      <header class="view-head">
+        <div>
+          <h2>Data Structures</h2>
+          <p class="view-head__sub">Arrays, strings, linked lists, stacks, hashing, trees, heaps, graphs, tries, and union-find, with Java implementations.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="dsSearch" placeholder="Filter concepts…" aria-label="Filter data structures concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="ds" id="dsMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="dsChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="dsCards"></div>
+    </section>
+
+    <!-- ============ ALGORITHMS VIEW ============ -->
+    <section id="algo" class="view" data-view="algo" data-track="algo">
+      <header class="view-head">
+        <div>
+          <h2>Algorithms</h2>
+          <p class="view-head__sub">Big-O, binary search, sorting, dynamic programming, greedy, backtracking, divide &amp; conquer, and graph algorithms.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="algoSearch" placeholder="Filter concepts…" aria-label="Filter algorithms concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="algo" id="algoMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="algoChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="algoCards"></div>
+    </section>
+
+    <!-- ============ JAVA VIEW ============ -->
+    <section id="java" class="view" data-view="java" data-track="java">
+      <header class="view-head">
+        <div>
+          <h2>Spring Boot &amp; Java</h2>
+          <p class="view-head__sub">Language fundamentals, concurrency, Spring ecosystem, persistence, security, and testing.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="javaSearch" placeholder="Filter concepts…" aria-label="Filter Java concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="java" id="javaMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="javaChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="javaCards"></div>
+    </section>
+
+    <!-- ============ BANKING VIEW ============ -->
+    <section id="banking" class="view" data-view="banking" data-track="banking">
+      <header class="view-head">
+        <div>
+          <h2>Business Banking &amp; Finance</h2>
+          <p class="view-head__sub">Domain knowledge for fintech and banking roles, products, payments, ledgers, regulation, and systems.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="bankingSearch" placeholder="Filter concepts…" aria-label="Filter banking concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="banking" id="bankingMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="bankingChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="bankingCards"></div>
+    </section>
+
+    <!-- ============ PROBLEMS VIEW ============ -->
+    <section id="problems" class="view" data-view="problems" data-track="problems">
+      <header class="view-head">
+        <div>
+          <h2>Coding Problems</h2>
+          <p class="view-head__sub">20 of the most-asked problems in Java live-coding interviews. Try each yourself first, then reveal the solution, complexity, and edge cases.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="problemsSearch" placeholder="Filter problems…" aria-label="Filter coding problems" />
+          </div>
+          <button class="btn btn--sm btn--ghost" id="problemsMarkAll">Mark all solved</button>
+        </div>
+      </header>
+      <nav class="chips" id="problemsChips" aria-label="Filter by difficulty"></nav>
+      <div class="cards cards--problems" id="problemsCards"></div>
+    </section>
+
+    <!-- ============ SYSTEM DESIGN VIEW ============ -->
+    <section id="sysdesign" class="view" data-view="sysdesign" data-track="sysdesign">
+      <header class="view-head">
+        <div>
+          <h2>System Design</h2>
+          <p class="view-head__sub">Scalability, databases, caching, messaging, microservices, reliability, and the classic “design X” interview problems.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="sysdesignSearch" placeholder="Filter concepts…" aria-label="Filter system design concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="sysdesign" id="sysdesignMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="sysdesignChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="sysdesignCards"></div>
+    </section>
+
+    <!-- ============ DESIGN PATTERNS VIEW ============ -->
+    <section id="patterns" class="view" data-view="patterns" data-track="patterns">
+      <header class="view-head">
+        <div>
+          <h2>Design Patterns</h2>
+          <p class="view-head__sub">The Gang of Four patterns and SOLID principles with real-world Java/Spring implementations.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="patternsSearch" placeholder="Filter concepts…" aria-label="Filter design patterns concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="patterns" id="patternsMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="patternsChips" aria-label="Filter by category"></nav>
+      <div class="cards" id="patternsCards"></div>
+    </section>
+
+    <!-- ============ SQL & DATABASE VIEW ============ -->
+    <section id="sql" class="view" data-view="sql" data-track="sql">
+      <header class="view-head">
+        <div>
+          <h2>SQL &amp; Database</h2>
+          <p class="view-head__sub">Joins, aggregations, window functions, indexing, ACID, and classic interview problems, with runnable SQL.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="sqlSearch" placeholder="Filter concepts…" aria-label="Filter SQL concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="sql" id="sqlMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="sqlChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="sqlCards"></div>
+    </section>
+
+    <!-- ============ JAVA CONCURRENCY VIEW ============ -->
+    <section id="concurrency" class="view" data-view="concurrency" data-track="concurrency">
+      <header class="view-head">
+        <div>
+          <h2>Java Concurrency</h2>
+          <p class="view-head__sub">Threads, synchronization, locks, the memory model, executors, CompletableFuture, and virtual threads.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="concurrencySearch" placeholder="Filter concepts…" aria-label="Filter concurrency concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="concurrency" id="concurrencyMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="concurrencyChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="concurrencyCards"></div>
+    </section>
+
+    <!-- ============ BEHAVIORAL VIEW ============ -->
+    <section id="behavioral" class="view" data-view="behavioral" data-track="behavioral">
+      <header class="view-head">
+        <div>
+          <h2>Behavioral Interview Prep</h2>
+          <p class="view-head__sub">The STAR method, your own stories, and the tricky questions that decide senior offers.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="behavioralSearch" placeholder="Filter concepts…" aria-label="Filter behavioral concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="behavioral" id="behavioralMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="behavioralChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="behavioralCards"></div>
+    </section>
+
+    <!-- ============ MESSAGE BROKERS VIEW ============ -->
+    <section id="messaging" class="view" data-view="messaging" data-track="messaging">
+      <header class="view-head">
+        <div>
+          <h2>Message Brokers</h2>
+          <p class="view-head__sub">Kafka internals, RabbitMQ routing, delivery semantics, the Outbox pattern, sagas, and production reliability.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="messagingSearch" placeholder="Filter concepts…" aria-label="Filter messaging concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="messaging" id="messagingMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="messagingChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="messagingCards"></div>
+    </section>
+
+    <!-- ============ MICROSERVICES VIEW ============ -->
+    <section id="microservices" class="view" data-view="microservices" data-track="microservices">
+      <header class="view-head">
+        <div>
+          <h2>Microservices</h2>
+          <p class="view-head__sub">API gateways, service discovery, CQRS, resilience patterns, saga orchestration, deployment, and the honest trade-offs.</p>
+        </div>
+        <div class="view-head__tools">
+          <div class="search-box">
+            <input type="search" id="microservicesSearch" placeholder="Filter concepts…" aria-label="Filter microservices concepts" />
+          </div>
+          <button class="btn btn--sm btn--ghost" data-track-toggle="microservices" id="microservicesMarkAll">Mark all learned</button>
+        </div>
+      </header>
+      <nav class="chips" id="microservicesChips" aria-label="Filter by topic"></nav>
+      <div class="cards" id="microservicesCards"></div>
+    </section>
+
+    <!-- ============ FLASHCARDS VIEW ============ -->
+    <section id="flashcards" class="view" data-view="flashcards">
+      <header class="view-head">
+        <div>
+          <h2>Flashcards</h2>
+          <p class="view-head__sub">Flip cards, mark known/unknown, and cycle through all tracks.</p>
+        </div>
+      </header>
+      <div class="flashdeck">
+        <div class="flashdeck__controls">
+          <label class="select">
+            <span>Track</span>
+            <select id="flashTrack">
+              <option value="all">All tracks</option>
+              <option value="dsa">DSA &amp; Algo</option>
+              <option value="java">Spring &amp; Java</option>
+              <option value="banking">Banking &amp; Finance</option>
+            </select>
+          </label>
+          <div class="flashdeck__counter"><span id="flashIndex">1</span> / <span id="flashTotal">1</span></div>
+          <div class="flashdeck__nav">
+            <button class="btn btn--sm btn--ghost" id="flashPrev">Previous card</button>
+            <button class="btn btn--sm btn--ghost" id="flashShuffle">Shuffle</button>
+            <button class="btn btn--sm btn--ghost" id="flashNext">Next card</button>
+          </div>
+        </div>
+        <div class="flashcard-wrap">
+          <button class="flashcard" id="flashCard" aria-label="Flip card">
+            <div class="flashcard__face flashcard__face--front">
+              <span class="flashcard__tag" id="flashTag">Topic</span>
+              <p class="flashcard__q" id="flashFront">Question</p>
+              <span class="flashcard__hint">Click to flip</span>
+            </div>
+            <div class="flashcard__face flashcard__face--back">
+              <p class="flashcard__a" id="flashBack">Answer</p>
+            </div>
+          </button>
+        </div>
+        <div class="flashdeck__rate">
+          <button class="btn btn--sm btn--danger" id="flashUnknown">Still learning</button>
+          <button class="btn btn--sm btn--success" id="flashKnown">Got it ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ VIEW ============ -->
+    <section id="quiz" class="view" data-view="quiz">
+      <header class="view-head">
+        <div>
+          <h2>Adaptive Quiz</h2>
+          <p class="view-head__sub">Timed multiple-choice questions with instant feedback and a final score breakdown.</p>
+        </div>
+      </div>
+      <div class="quiz" id="quizRoot">
+        <!-- start screen injected -->
+      </div>
+    </section>
+
+    <!-- ============ CHEATSHEET VIEW ============ -->
+    <section id="cheatsheet" class="view" data-view="cheatsheet">
+      <header class="view-head">
+        <div>
+          <h2>Cheat Sheets</h2>
+          <p class="view-head__sub">Quick-reference tables. Tip: use your browser's print dialog to save as PDF.</p>
+        </div>
+        <div class="view-head__tools">
+          <button class="btn btn--sm btn--ghost" onclick="window.print()">Print</button>
+        </div>
+      </header>
+      <div class="cheats" id="cheatsRoot"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SEARCH OVERLAY ===================== -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-overlay__panel">
+      <input type="search" id="globalSearch" placeholder="Search concepts, terms, code…" autocomplete="off" />
+      <div class="search-overlay__results" id="searchResults"></div>
+      <p class="search-overlay__hint"><span><kbd>Esc</kbd> close</span> <span><kbd>↑</kbd> <kbd>↓</kbd> move</span> <span><kbd>Enter</kbd> open</span></p>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p id="ownerLine">Open source study app for Java backend interviews.</p>
+      <p class="footer__hint"><span><kbd>/</kbd> search</span> <span><kbd>g</kbd> then a key to jump:</span> <span><kbd>d</kbd> Data structures</span> <span><kbd>a</kbd> Algorithms</span> <span><kbd>j</kbd> Java</span> <span><kbd>b</kbd> Banking</span> <span><kbd>p</kbd> Problems</span> <span><kbd>s</kbd> System design</span> <span><kbd>n</kbd> Patterns</span> <span><kbd>q</kbd> SQL</span> <span><kbd>c</kbd> Concurrency</span> <span><kbd>e</kbd> Behavioral</span> <span><kbd>m</kbd> Messaging</span> <span><kbd>i</kbd> Microservices</span></p>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="js/data/profile.js"></script>
+  <script>if (/^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href)) document.write('<script src="js/data/profile.local.js"><\/script>');</script>
+  <script src="js/data/ds.js"></script>
+  <script src="js/data/algo.js"></script>
+  <script src="js/data/java.js"></script>
+  <script src="js/data/banking.js"></script>
+  <script src="js/data/problems.js"></script>
+  <script src="js/data/sysdesign.js"></script>
+  <script src="js/data/patterns.js"></script>
+  <script src="js/data/sql.js"></script>
+  <script src="js/data/concurrency.js"></script>
+  <script src="js/data/behavioral.js"></script>
+  <script src="js/data/messaging.js"></script>
+  <script src="js/data/microservices.js"></script>
+  <script src="js/data/flashcards.js"></script>
+  <script src="js/data/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
